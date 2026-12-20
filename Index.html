@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paket Latihan Calistung TK (25 Halaman)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toolbar button {
+      background: #111827;
+      color: #fff;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      background: #fff;
+      padding: 16mm;
+      border: 1px solid #e5e7eb;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      border-bottom: 1px dashed #9ca3af;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 28px; margin: 40px 0 10px; }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+    .box {
+      border: 1.5px solid #374151;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 10px 0;
+    }
+    .trace {
+      font-size: 36px;
+      letter-spacing: 12px;
+      color: #6b7280;
+      border-bottom: 1px dotted #9ca3af;
+      padding: 6px 0;
+      margin: 8px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .cover {
+      text-align: center;
+      padding-top: 48px;
+    }
+    .cover-box {
+      margin: 28px auto 0;
+      max-width: 120mm;
+      text-align: left;
+      border: 1.5px solid #111827;
+      padding: 16px;
+      border-radius: 10px;
+    }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .sheet {
+        margin: 0;
+        border: 0;
+        width: 100%;
+        min-height: auto;
+        padding: 12mm;
+      }
+      @page { size: A4 portrait; margin: 8mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>Calistung TK (25 Hal)</strong>
+    <button onclick="window.print()">Cetak / PDF</button>
+  </div>
+
+  <section class="sheet cover">
+    <p>PAKET BELAJAR ANAK (TK A / TK B)</p>
+    <h1>Calistung Siap Cetak</h1>
+    <p>Garis Motorik • Huruf &amp; Suku Kata • Angka &amp; Hitung Visual</p>
+    <div class="cover-box">
+      <p>Nama Anak: _______________________</p>
+      <p>Kelas / Usia: _____________________</p>
+      <p>Mulai Tanggal: ____________________</p>
+    </div>
+  </section>
+
+  <div id="pages"></div>
+
+  <script>
+    const container = document.getElementById("pages");
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const syllables = ["BA", "BI", "BU", "BE", "BO", "MA", "MI", "MU", "ME", "MO"];
+    const pages = [];
+
+    // Halaman 2-5: Motorik halus
+    const lines = [
+      "Garis Lurus:  ● — — — — — — — — — ★",
+      "Zig-Zag:      ● /\\/\\/\\/\\/\\/\\/\\/\\/\\ ★",
+      "Gelombang:    ● ~~~~~~~~~~~~~~~~~~ ★",
+      "Lengkung:     ● ∩ ∩ ∩ ∩ ∩ ∩ ∩ ∩ ∩ ★"
+    ];
+    for (let i = 0; i < 4; i++) {
+      pages.push({
+        title: `Pemanasan Garis ${i + 1}`,
+        body: lines.map(l => `<div class="box"><strong>${l}</strong><div class="trace">.............................</div></div>`).join("")
+      });
+    }
+
+    // Halaman 6-11: Huruf A-Z (6 halaman)
+    for (let i = 0; i < letters.length; i += 5) {
+      const chunk = letters.slice(i, i + 5);
+      pages.push({
+        title: `Tebalkan Huruf (${chunk[0]} - ${chunk[chunk.length - 1]})`,
+        body: chunk.map(ch => `<div class="box"><strong>${ch} ${ch.toLowerCase()}</strong><div class="trace">${(ch + " ").repeat(5)}</div></div>`).join("")
+      });
+    }
+
+    // Halaman 12-15: Suku kata (4 halaman)
+    for (let i = 0; i < syllables.length; i += 3) {
+      const chunk = syllables.slice(i, i + 3);
+      pages.push({
+        title: `Baca & Tulis Suku Kata`,
+        body: chunk.map(s => `<div class="box"><strong>${s}</strong><div class="trace">${(s + "  ").repeat(4)}</div></div>`).join("")
+      });
+    }
+
+    // Halaman 16-23: Angka & hitung 1-10 (8 halaman)
+    for (let n = 1; n <= 8; n++) {
+      const items = "★ ".repeat(n);
+      pages.push({
+        title: `Hitung & Tulis Angka ${n}`,
+        body: `
+          <div class="box"><strong>Jumlah benda:</strong><p style="font-size:28px">${items}</p></div>
+          <div class="box"><strong>Tebalkan angka ${n}:</strong><div class="trace">${(n + "   ").repeat(6)}</div></div>
+          <div class="box"><strong>Lingkari yang sama:</strong><p style="font-size:24px">${n} &nbsp; ${n + 1} &nbsp; ${n} &nbsp; ${Math.max(1, n - 1)}</p></div>
+        `
+      });
+    }
+
+    // Halaman 24: Kuis campur
+    pages.push({
+      title: "Mini Kuis Calistung TK",
+      body: `
+        <div class="grid-2">
+          <div class="box">1. 2 + 1 = ____</div>
+          <div class="box">2. 5 - 2 = ____</div>
+          <div class="box">3. Awalan BOLA: ____</div>
+          <div class="box">4. Awalan MATA: ____</div>
+        </div>
+      `
+    });
+
+    // Halaman 25: Apresiasi
+    pages.push({
+      title: "Sertifikat Bintang Anak Hebat",
+      body: `
+        <div class="box" style="text-align:center;padding:36px">
+          <p style="font-size:42px;margin:0">★ ★ ★</p>
+          <p>Selamat telah menyelesaikan paket latihan Calistung TK!</p>
+          <p>Paraf Orang Tua: _______________</p>
+        </div>
+      `
+    });
+
+    pages.forEach((p, idx) => {
+      const el = document.createElement("section");
+      el.className = "sheet";
+      el.innerHTML = `
+        <div class="meta"><span>Nama: ______________</span><span>Hal ${idx + 2} / 25</span></div>
+        <h2>${p.title}</h2>
+        ${p.body}
+      `;
+      container.appendChild(el);
+    });
+  </script>
+</body>
+</html>
